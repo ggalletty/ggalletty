@@ -1,0 +1,315 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 280" width="900" height="280">
+  <defs>
+    <linearGradient id="sky-light" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7dd3fc" />
+      <stop offset="65%" stop-color="#bae6fd" />
+      <stop offset="100%" stop-color="#fef3c7" />
+    </linearGradient>
+    <linearGradient id="sky-dark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#020617" />
+      <stop offset="60%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#1e1b4b" />
+    </linearGradient>
+
+    <linearGradient id="sun-ray" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#fef08a" stop-opacity="0" />
+    </linearGradient>
+    <radialGradient id="lamp-glow" cx="50%" cy="15%" r="80%">
+      <stop offset="0%" stop-color="#fde68a" stop-opacity="0.42" />
+      <stop offset="60%" stop-color="#fbbf24" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#fbbf24" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="screen-glow" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+    </radialGradient>
+
+    <filter id="led-glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="2.2" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <clipPath id="window-clip">
+      <polygon points="454,28 572,58 572,138 454,108" />
+    </clipPath>
+    <clipPath id="screen-clip">
+      <polygon points="528,70 704,116 704,178 528,132" />
+    </clipPath>
+    <clipPath id="editor-clip">
+      <polygon points="562,79 704,116 704,158 562,121" />
+    </clipPath>
+    <clipPath id="sticker-clip">
+      <circle cx="0" cy="0" r="11.5" />
+    </clipPath>
+  </defs>
+
+  <style>
+    /* Base Light Mode Theme (Transparent Canvas) */
+    .title       { fill: #0f172a; font: 800 42px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; letter-spacing: -1.1px; }
+    .sub         { fill: #475569; font: 500 14.5px ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .pill-bg     { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.2; }
+    .pill-text   { fill: #334155; font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+
+    .desk-top    { fill: #e2e8f0; stroke: #cbd5e1; stroke-width: 1.4; }
+    .desk-left   { fill: #cbd5e1; }
+    .desk-right  { fill: #94a3b8; }
+    .shelf-top   { fill: #cbd5e1; }
+    .shelf-side  { fill: #94a3b8; }
+
+    .kb-base     { fill: #334155; }
+    .kb-side     { fill: #0f172a; }
+    .kb-key      { stroke: #94a3b8; stroke-width: 3; stroke-dasharray: 5 3; }
+    .mouse-body  { fill: #334155; stroke: #0f172a; stroke-width: 1; }
+    .mouse-wheel { stroke: #94a3b8; stroke-width: 1.5; stroke-linecap: round; }
+
+    .win-sky     { fill: url(#sky-light); }
+    .win-frame   { fill: none; stroke: #94a3b8; stroke-width: 2.5; }
+    .day-only    { opacity: 1; }
+    .night-only  { opacity: 0; }
+
+    /* Boot Sequence &amp; Animations */
+    .room-boot   { opacity: 0; animation: fadeIn 0.7s ease-out 0.1s forwards; }
+    .text-boot-1 { opacity: 0; animation: slideUp 0.7s ease-out 0.25s forwards; }
+    .text-boot-2 { opacity: 0; animation: slideUp 0.7s ease-out 0.50s forwards; }
+    .text-boot-3 { opacity: 0; animation: slideUp 0.7s ease-out 0.75s forwards; }
+
+    .boot-logo   { opacity: 0; animation: bootLogo 1.95s ease-in-out 0.7s forwards; }
+    .boot-bar    { transform-box: fill-box; transform-origin: left center; transform: scaleX(0); animation: bootProgress 1.3s ease-out 0.95s forwards; }
+    .ide-layer   { opacity: 0; animation: fadeIn 0.45s ease-out 2.65s forwards; }
+
+    .code-line { stroke-width: 3.6; stroke-linecap: round; stroke-dasharray: 1 2; stroke-dashoffset: 1; }
+    .t1 { animation: typeLine 0.32s ease-out 3.05s forwards; }
+    .t2 { animation: typeLine 0.36s ease-out 3.40s forwards; }
+    .t3 { animation: typeLine 0.30s ease-out 3.80s forwards; }
+    .t4 { animation: typeLine 0.34s ease-out 4.15s forwards; }
+    .t5 { animation: typeLine 0.36s ease-out 4.52s forwards; }
+    .t6 { animation: typeLine 0.32s ease-out 4.92s forwards; }
+    .code-repeat { opacity: 0; animation: fadeIn 0.2s linear 5.3s forwards; }
+
+    .code-scroll { animation: scrollCode 6.2s linear 5.45s infinite; }
+    .term-cursor { fill: #34d399; animation: blinkStep 1s step-end 2.8s infinite; }
+
+    .status-dot  { fill: #10b981; animation: ledBlink 2.2s ease-in-out infinite; }
+    .power-led   { fill: #10b981; opacity: 0; animation: fadeIn 0.3s ease-out 0.7s forwards, ledBlink 3s ease-in-out 1.2s infinite; }
+    .cloud       { animation: driftCloud 18s linear infinite; }
+    .plant-leaf  { transform-origin: 734px 55px; animation: leafSway 4.2s ease-in-out infinite; }
+    .steam       { fill: none; stroke: #94a3b8; stroke-width: 2; stroke-linecap: round; opacity: 0; animation: riseSteam 3s ease-out 1.2s infinite; }
+    .steam-2     { animation-delay: 2.7s; }
+
+    /* Automatic GitHub Dark Mode */
+    @media (prefers-color-scheme: dark) {
+      .title       { fill: #f0f6fc; }
+      .sub         { fill: #8b949e; }
+      .pill-bg     { fill: #161b22; stroke: #30363d; }
+      .pill-text   { fill: #c9d1d9; }
+
+      .desk-top    { fill: #1e293b; stroke: #334155; }
+      .desk-left   { fill: #0f172a; }
+      .desk-right  { fill: #090d16; }
+      .shelf-top   { fill: #334155; }
+      .shelf-side  { fill: #1e293b; }
+
+      .kb-base     { fill: #0f172a; stroke: #334155; stroke-width: 0.8; }
+      .kb-side     { fill: #020617; }
+      .kb-key      { stroke: #64748b; }
+      .mouse-body  { fill: #0f172a; stroke: #334155; }
+      .mouse-wheel { stroke: #38bdf8; }
+
+      .win-sky     { fill: url(#sky-dark); }
+      .win-frame   { stroke: #475569; }
+      .day-only    { opacity: 0; }
+      .night-only  { opacity: 1; }
+      .steam       { stroke: #cbd5e1; }
+
+      .stars       { animation: twinkle 3.2s ease-in-out infinite; }
+      .shoot-star  { animation: shoot 9s ease-in-out 2s infinite; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .room-boot, .text-boot-1, .text-boot-2, .text-boot-3, .ide-layer, .code-repeat, .power-led {
+        opacity: 1;
+        animation: none;
+        transform: none;
+      }
+      .boot-logo { display: none; animation: none; }
+      .code-line { stroke-dashoffset: 0; animation: none; }
+      .code-scroll, .term-cursor, .status-dot, .cloud, .plant-leaf, .steam, .stars, .shoot-star {
+        animation: none;
+      }
+    }
+
+    @keyframes fadeIn       { to { opacity: 1; } }
+    @keyframes slideUp      { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes bootLogo     { 0% { opacity: 0; } 14% { opacity: 1; } 82% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes bootProgress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    @keyframes typeLine     { to { stroke-dashoffset: 0; } }
+    @keyframes scrollCode   { 0% { transform: translateY(0); } 100% { transform: translateY(-60px); } }
+    @keyframes blinkStep    { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+    @keyframes ledBlink     { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+    @keyframes driftCloud   { 0% { transform: translateX(-38px); } 100% { transform: translateX(145px); } }
+    @keyframes leafSway     { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(4.5deg); } }
+    @keyframes twinkle      { 0%, 100% { opacity: 0.95; } 50% { opacity: 0.35; } }
+    @keyframes riseSteam    {
+      0%   { transform: translateY(0) scaleX(1); opacity: 0; }
+      30%  { opacity: 0.65; }
+      100% { transform: translateY(-24px) scaleX(1.25); opacity: 0; }
+    }
+    @keyframes shoot {
+      0%, 84%  { transform: translate(0, 0); opacity: 0; }
+      86%      { opacity: 1; }
+      94%      { transform: translate(78px, 36px); opacity: 0; }
+      100%     { transform: translate(78px, 36px); opacity: 0; }
+    }
+  </style>
+
+  <g>
+    <text x="56" y="{{TITLE_Y}}" class="title text-boot-1">Hi there, I'm Giggi</text>
+    <text x="58" y="{{SUBTITLE_Y}}" class="sub text-boot-2">building software to make life easier</text>
+{{STATUS_PILL}}
+  </g>
+
+  <g class="room-boot">
+    <polygon points="454,28 572,58 572,138 454,108" class="win-sky" />
+    <g clip-path="url(#window-clip)">
+      <g class="day-only">
+        <circle cx="486" cy="56" r="11" fill="#fbbf24" />
+        <g class="cloud" fill="#ffffff" opacity="0.88">
+          <ellipse cx="470" cy="82" rx="16" ry="7" />
+          <ellipse cx="480" cy="78" rx="12" ry="6" />
+        </g>
+      </g>
+
+      <g class="night-only">
+        <path d="M 490 48 A 10 10 0 1 0 500 62 A 8 8 0 1 1 490 48 Z" fill="#fef08a" />
+        <g class="stars" fill="#f8fafc">
+          <circle cx="472" cy="76" r="1.4" /><circle cx="516" cy="64" r="1.2" />
+          <circle cx="542" cy="72" r="1.6" /><circle cx="556" cy="96" r="1.1" />
+          <circle cx="522" cy="94" r="1.3" /><circle cx="548" cy="112" r="1.2" />
+        </g>
+        <line x1="464" y1="42" x2="484" y2="51" stroke="#e0f2fe" stroke-width="1.6" stroke-linecap="round" class="shoot-star" />
+      </g>
+    </g>
+    <line x1="513" y1="43" x2="513" y2="123" class="win-frame" stroke-width="1.8" />
+    <polygon points="454,28 572,58 572,138 454,108" class="win-frame" />
+
+    <g>
+      <polygon points="710,64 818,92 802,102 694,74" class="shelf-top" />
+      <polygon points="694,74 802,102 802,108 694,80" class="shelf-side" />
+
+      <g class="plant-leaf">
+        <path d="M 734 55 Q 724 38 718 42 Q 726 52 734 55" fill="#10b981" />
+        <path d="M 734 55 Q 736 33 743 36 Q 740 48 734 55" fill="#059669" />
+        <path d="M 734 55 Q 748 40 752 46 Q 744 54 734 55" fill="#34d399" />
+      </g>
+      <polygon points="724,54 744,59 741,74 727,70" fill="#ea580c" />
+      <polygon points="722,52 746,58 745,62 721,56" fill="#f97316" />
+
+      <polygon points="764,60 772,62 772,86 764,84" fill="#3b82f6" />
+      <polygon points="773,63 780,65 780,88 773,86" fill="#8b5cf6" />
+      <polygon points="782,66 790,70 786,90 779,88" fill="#f59e0b" />
+    </g>
+
+    <polygon points="416,176 648,112 856,168 624,234" class="desk-top" />
+    <polygon points="416,176 624,234 624,246 416,188" class="desk-left" />
+    <polygon points="624,234 856,168 856,180 624,246" class="desk-right" opacity="0.7" />
+    <polygon points="454,108 572,138 660,218 468,186" fill="url(#sun-ray)" class="day-only" />
+
+    <g>
+      <polygon points="736,154 784,141 818,150 770,163" fill="#cbd5e1" />
+      <polygon points="736,154 770,163 770,174 736,165" fill="#94a3b8" />
+      <polygon points="770,163 818,150 818,161 770,174" fill="#64748b" />
+      <circle cx="762" cy="167" r="2.2" class="power-led" filter="url(#led-glow)" />
+    </g>
+
+    <ellipse cx="616" cy="144" rx="115" ry="62" fill="url(#screen-glow)" class="night-only" />
+    <polygon points="604,158 624,163 624,178 604,173" fill="#64748b" />
+    <polygon points="588,172 624,162 646,168 610,178" fill="#475569" />
+    <polygon points="520,62 712,112 712,186 520,136" fill="#1e293b" />
+    <polygon points="528,70 704,116 704,178 528,132" fill="#090d16" />
+
+    <g clip-path="url(#screen-clip)">
+      <g class="boot-logo" transform="translate(616, 121) skewY(14.6)">
+        <path d="M -2 -8 L 0 -18 L 2 -8 Z" fill="#f0f6fc" />
+        <path d="M -3 -7 L -8 -15 L -1 -8 Z" fill="#f0f6fc" />
+        <path d="M 3 -7 L 8 -15 L 1 -8 Z" fill="#f0f6fc" />
+        <ellipse cx="0" cy="2" rx="8.5" ry="10.5" fill="#f0f6fc" />
+        <circle cx="8.5" cy="1" r="3.6" fill="#090d16" />
+        <path d="M -5 -2 L 4 7 M -4 7 L 4 -1" stroke="#090d16" stroke-width="0.9" opacity="0.28" />
+        <rect x="-24" y="18" width="48" height="2.8" rx="1.4" fill="#1e293b" />
+        <rect x="-24" y="18" width="48" height="2.8" rx="1.4" fill="#f0f6fc" class="boot-bar" />
+      </g>
+
+      <g class="ide-layer">
+        <polygon points="528,70 560,78 560,140 528,132" fill="#111827" />
+        <g transform="skewY(14.6)" opacity="0.72">
+          <rect x="534" y="-62" width="18" height="3" rx="1.5" fill="#64748b" />
+          <rect x="538" y="-54" width="14" height="3" rx="1.5" fill="#38bdf8" />
+          <rect x="538" y="-46" width="16" height="3" rx="1.5" fill="#64748b" />
+          <rect x="534" y="-38" width="18" height="3" rx="1.5" fill="#64748b" />
+          <rect x="538" y="-30" width="12" height="3" rx="1.5" fill="#a78bfa" />
+        </g>
+
+        <g clip-path="url(#editor-clip)">
+          <g class="code-scroll">
+            <g transform="skewY(14.6)">
+              <line x1="570" y1="-74" x2="628" y2="-74" stroke="#38bdf8" pathLength="1" class="code-line t1" />
+              <line x1="578" y1="-64" x2="664" y2="-64" stroke="#a78bfa" pathLength="1" class="code-line t2" />
+              <line x1="578" y1="-54" x2="642" y2="-54" stroke="#34d399" pathLength="1" class="code-line t3" />
+              <line x1="570" y1="-44" x2="616" y2="-44" stroke="#fbbf24" pathLength="1" class="code-line t4" />
+              <line x1="578" y1="-34" x2="672" y2="-34" stroke="#f472b6" pathLength="1" class="code-line t5" />
+              <line x1="578" y1="-24" x2="648" y2="-24" stroke="#38bdf8" pathLength="1" class="code-line t6" />
+              <g class="code-repeat">
+                <line x1="570" y1="-14" x2="628" y2="-14" stroke="#38bdf8" stroke-width="3.6" stroke-linecap="round" />
+                <line x1="578" y1="-4" x2="664" y2="-4" stroke="#a78bfa" stroke-width="3.6" stroke-linecap="round" />
+                <line x1="578" y1="6" x2="642" y2="6" stroke="#34d399" stroke-width="3.6" stroke-linecap="round" />
+                <line x1="570" y1="16" x2="616" y2="16" stroke="#fbbf24" stroke-width="3.6" stroke-linecap="round" />
+                <line x1="578" y1="26" x2="672" y2="26" stroke="#f472b6" stroke-width="3.6" stroke-linecap="round" />
+                <line x1="578" y1="36" x2="648" y2="36" stroke="#38bdf8" stroke-width="3.6" stroke-linecap="round" />
+              </g>
+            </g>
+          </g>
+        </g>
+
+        <polygon points="560,122 704,159 704,178 560,141" fill="#020617" />
+        <line x1="560" y1="122" x2="704" y2="159" stroke="#1e293b" stroke-width="1" />
+        <g transform="skewY(14.6)">
+          <rect x="568" y="-16" width="26" height="3" rx="1" fill="#10b981" />
+          <rect x="598" y="-16" width="42" height="3" rx="1" fill="#64748b" />
+          <rect x="644" y="-17" width="4" height="5.5" rx="0.8" class="term-cursor" />
+        </g>
+      </g>
+    </g>
+{{COMPANY_STICKER}}
+    <g>
+      <polygon points="502,184 576,204 576,209 502,189" class="kb-side" />
+      <polygon points="576,204 600,194 600,199 576,209" class="kb-side" opacity="0.8" />
+      <polygon points="526,174 600,194 576,204 502,184" class="kb-base" />
+      <line x1="527" y1="179" x2="590" y2="196" class="kb-key" />
+      <line x1="520" y1="183" x2="583" y2="200" class="kb-key" />
+      <line x1="513" y1="186" x2="576" y2="203" class="kb-key" />
+
+      <g transform="translate(620, 206) rotate(-16)">
+        <ellipse cx="0" cy="2" rx="10" ry="6" class="kb-side" opacity="0.45" />
+        <ellipse cx="0" cy="0" rx="10" ry="5.5" class="mouse-body" />
+        <line x1="3" y1="0" x2="7.5" y2="0" class="mouse-wheel" />
+      </g>
+    </g>
+
+    <g transform="translate(462, 162)">
+      <rect x="0" y="0" width="18" height="19" rx="3" fill="#f97316" />
+      <path d="M 18 4 C 24 4, 24 14, 18 14" fill="none" stroke="#f97316" stroke-width="2.6" />
+      <path class="steam" d="M 6 -4 Q 2 -11 6 -18" />
+      <path class="steam steam-2" d="M 12 -4 Q 16 -11 12 -18" />
+    </g>
+
+    <g>
+      <path d="M 812 152 L 832 108 L 800 95" fill="none" stroke="#64748b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+      <polygon points="790,92 812,99 805,110 785,103" fill="#334155" />
+      <polygon points="785,103 805,110 848,196 734,196" fill="url(#lamp-glow)" class="night-only" />
+    </g>
+  </g>
+</svg>

@@ -11,6 +11,24 @@ export type HttpResponse<T = any> = {
   body?: T;
 };
 
+export type BinaryHttpResponse = {
+  statusCode: number;
+  contentType?: string;
+  data?: Buffer;
+};
+
 export interface IHttpClient {
-  get: <R = any>(url: string) => Promise<HttpResponse<R>>;
+  get: <R = any>(
+    url: string,
+    headers?: Record<string, string>
+  ) => Promise<HttpResponse<R>>;
+  post?: <R = any>(
+    url: string,
+    payload: unknown,
+    headers?: Record<string, string>
+  ) => Promise<HttpResponse<R>>;
+  getBinary?: (
+    url: string,
+    headers?: Record<string, string>
+  ) => Promise<BinaryHttpResponse>;
 }
